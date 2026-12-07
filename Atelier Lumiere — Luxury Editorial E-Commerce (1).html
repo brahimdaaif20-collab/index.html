@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER LUMIÈRE — Autumn / Winter Architectural Couture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0B0C',
+            charcoal: '#141416',
+            alabaster: '#F5F3EF',
+            stone: '#E5E0D8',
+            champagne: '#C8B28E',
+            bronze: '#8C7456',
+          },
+          transitionTimingFunction: {
+            'couture': 'cubic-bezier(0.16, 1, 0.3, 1)',
+            'silk': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0B0B0C;
+      color: #F5F3EF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (pointer: coarse) {
+      body {
+        cursor: auto;
+      }
+      #custom-cursor {
+        display: none !important;
+      }
+    }
+
+    /* Subtle Cinema Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: grainShift 8s steps(10) infinite;
+    }
+
+    @keyframes grainShift {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-2%, -3%); }
+      20% { transform: translate(3%, 1%); }
+      30% { transform: translate(-1%, 4%); }
+      40% { transform: translate(2%, -2%); }
+      50% { transform: translate(-3%, 2%); }
+      60% { transform: translate(4%, 3%); }
+      70% { transform: translate(-2%, -1%); }
+      80% { transform: translate(1%, -4%); }
+      90% { transform: translate(3%, 2%); }
+    }
+
+    /* Staggered Text Reveal */
+    .reveal-mask {
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: bottom;
+    }
+
+    .reveal-line {
+      display: inline-block;
+      transform: translateY(110%) rotate(1.5deg);
+      opacity: 0;
+      transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    .is-visible .reveal-line {
+      transform: translateY(0%) rotate(0deg);
+      opacity: 1;
+    }
+
+    /* Specular Fabric Sheen & Card Physics */
+    .fabric-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fabric-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background: radial-gradient(
+        circle 280px at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(255, 248, 235, 0.24),
+        rgba(200, 178, 142, 0.08) 45%,
+        transparent 75%
+      );
+      mix-blend-mode: soft-light;
+      z-index: 20;
+    }
+
+    .fabric-card:hover .fabric-sheen {
+      opacity: 1;
+    }
+
+    /* Micro-ripple cloth breathing animation */
+    @keyframes silkBreath {
+      0%, 100% {
+        transform: scale(1.03) skewX(0deg) skewY(0deg);
+      }
+      33% {
+        transform: scale(1.055) skewX(0.6deg) skewY(-0.3deg);
+      }
+      66% {
+        transform: scale(1.045) skewX(-0.5deg) skewY(0.4deg);
+      }
+    }
+
+    .fabric-card:hover .fabric-img {
+      animation: silkBreath 5.5s ease-in-out infinite;
+    }
+
+    .fabric-img {
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+      will-change: transform;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #33312E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8B28E;
+    }
+
+    /* Interactive Magnetic Element */
+    .magnetic-wrap {
+      display: inline-flex;
+      position: relative;
+      will-change: transform;
+    }
+
+    /* Drawer Spring Physics */
+    #bag-drawer {
+      transform: translateX(102%);
+      transition: transform 0.72s cubic-bezier(0.19, 1, 0.22, 1);
+      will-change: transform;
+    }
+    #bag-drawer.open {
+      transform: translateX(0%);
+    }
+
+    /* Loupe Ring */
+    #inspector-loupe {
+      pointer-events: none;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(255, 255, 255, 0.25);
+      will-change: transform, background-position;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne selection:text-obsidian">
+
+  <!-- Film Grain Texture -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor Follower -->
+  <div id="custom-cursor" class="fixed top-0 left-0 z-[9999] pointer-events-none flex items-center justify-center rounded-full border border-alabaster/40 bg-alabaster/5 backdrop-blur-[2px] text-[10px] font-medium tracking-[0.2em] uppercase text-alabaster transition-[width,height,background-color,border-color] duration-300 ease-couture" style="width: 18px; height: 18px; transform: translate3d(-100px, -100px, 0);">
+    <span id="cursor-label" class="opacity-0 transition-opacity duration-200 whitespace-nowrap"></span>
+  </div>
+
+  <!-- Editorial Header -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 md:px-12 py-6 flex items-center justify-between border-b border-white/0">
+    <div class="flex items-center gap-8">
+      <a href="#top" data-cursor="HOME" class="font-serif text-2xl md:text-3xl tracking-[0.18em] font-light text-alabaster">
+        ATELIER LUMIÈRE
+      </a>
+      <nav class="hidden lg:flex items-center gap-7 text-xs tracking-[0.18em] uppercase text-alabaster/70">
+        <a href="#collection" data-cursor="VIEW" class="hover:text-champagne transition-colors py-2">Collection 04</a>
+        <a href="#atelier-studio" data-cursor="DRAPE" class="hover:text-champagne transition-colors py-2">Silk & Drape Lab</a>
+        <a href="#editorial" data-cursor="STORY" class="hover:text-champagne transition-colors py-2">Lookbook</a>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-4 md:gap-6">
+      <button onclick="openInspector(0)" data-cursor="INSPECT" class="hidden sm:inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-alabaster/80 hover:text-champagne transition-colors px-3 py-2 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+        3D Drape Studio
+      </button>
+
+      <button id="open-bag-btn" onclick="toggleBag(true)" data-cursor="BAG" class="magnetic-wrap group relative inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-alabaster/20 bg-white/5 hover:border-champagne/60 hover:bg-champagne/10 transition-all duration-300">
+        <span class="text-xs tracking-[0.18em] uppercase">Bag</span>
+        <span id="bag-count" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-champagne text-obsidian text-[11px] font-semibold transition-transform duration-300 group-hover:scale-110">2</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative min-h-screen w-full flex items-center pt-28 pb-20 px-6 md:px-12 overflow-hidden">
+    <!-- Ambient Lighting Glow -->
+    <div class="absolute top-1/4 -left-32 w-[520px] h-[520px] rounded-full bg-champagne/10 blur-[140px] pointer-events-none"></div>
+    <div class="absolute bottom-10 right-0 w-[440px] h-[440px] rounded-full bg-stone/5 blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-7 z-10 hero-stagger">
+        <div class="reveal-mask mb-5">
+          <p class="reveal-line text-xs tracking-[0.28em] uppercase text-champagne font-medium" style="transition-delay: 0.05s;">
+            Paris — Milan &nbsp;•&nbsp; Autumn / Winter Couture
+          </p>
+        </div>
+
+        <h1 class="font-serif font-light text-5xl sm:text-7xl xl:text-[5.5rem] leading-[0.98] tracking-[-0.02em] text-alabaster mb-8">
+          <span class="reveal-mask block"><span class="reveal-line" style="transition-delay: 0.14s;">Sculpted in</span></span>
+          <span class="reveal-mask block"><span class="reveal-line italic text-champagne" style="transition-delay: 0.24s;">Liquid Silk &</span></span>
+          <span class="reveal-mask block"><span class="reveal-line" style="transition-delay: 0.34s;">Shadow.</span></span>
+        </h1>
+
+        <div class="reveal-mask max-w-lg mb-10">
+          <p class="reveal-line text-sm sm:text-base text-alabaster/70 font-light leading-relaxed" style="transition-delay: 0.44s;">
+            Architectural silhouettes engineered with bias-cut Como silk, raw cashmere, and light-reactive satin weaves that move like water around the human form.
+          </p>
+        </div>
+
+        <div class="reveal-mask">
+          <div class="reveal-line flex flex-wrap items-center gap-5" style="transition-delay: 0.54s;">
+            <a href="#collection" data-cursor="EXPLORE" class="magnetic-wrap group relative inline-flex items-center gap-4 px-8 py-4 rounded-full bg-alabaster text-obsidian text-xs tracking-[0.2em] uppercase font-medium overflow-hidden transition-transform duration-300">
+              <span class="relative z-10 transition-colors duration-300 group-hover:text-obsidian">Explore Collection</span>
+              <svg class="relative z-10 w-4 h-4 transition-transform duration-500 ease-couture group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+              </svg>
+              <span class="absolute inset-0 bg-champagne translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-couture"></span>
+            </a>
+
+            <button onclick="openInspector(0)" data-cursor="INSPECT" class="magnetic-wrap inline-flex items-center gap-3 px-7 py-4 rounded-full border border-alabaster/25 text-alabaster text-xs tracking-[0.2em] uppercase hover:border-champagne hover:text-champagne transition-colors duration-300">
+              <span>Inspect Fabric Physics</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 3D Tilt Lookbook Showcase -->
+      <div class="lg:col-span-5 relative z-10 flex justify-center lg:justify-end">
+        <div id="hero-tilt-card" data-cursor="INSPECT" onclick="openInspector(0)" class="fabric-card relative w-full max-w-[440px] aspect-[3/4] rounded-[2rem] overflow-hidden border border-white/15 shadow-[0_35px_90px_-20px_rgba(0,0,0,0.85)] cursor-pointer group">
+          <!-- Specular Sheen -->
+          <div class="fabric-sheen"></div>
+
+          <!-- Parallax Image Layer -->
+          <img
+            id="hero-parallax-img"
+            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85"
+            onerror="this.src='https://placehold.co/800x1066/18181B/C8B28E?text=ATELIER+LUMIERE'"
+            alt="Atelier Lumière Draped Trench Look"
+            class="fabric-img w-full h-full object-cover scale-105"
+          />
+
+          <!-- Editorial Gradient Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/15 to-transparent"></div>
+
+          <!-- Floating Lookbook Tag -->
+          <div class="absolute top-5 left-5 right-5 flex items-center justify-between z-20">
+            <span class="px-3.5 py-1.5 rounded-full bg-obsidian/60 backdrop-blur-md border border-white/15 text-[10px] tracking-[0.22em] uppercase text-alabaster">
+              Look 01 — Draped Trench
+            </span>
+            <span class="w-9 h-9 rounded-full bg-alabaster/90 text-obsidian flex items-center justify-center transition-transform duration-500 group-hover:rotate-45">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="absolute bottom-6 left-6 right-6 z-20 flex items-end justify-between">
+            <div>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-champagne mb-1">100% Mulberry Heavy Silk</p>
+              <h2 class="font-serif text-2xl text-alabaster font-light">Le Manteau Fluide</h2>
+            </div>
+            <p class="font-serif text-xl text-alabaster">€2,450</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE / EDITORIAL CREDENTIALS -->
+  <div class="border-y border-white/10 bg-charcoal/60 py-5 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-wrap items-center justify-between gap-4 text-[11px] tracking-[0.25em] uppercase text-alabaster/50">
+      <span>Hand-Finished in Paris</span>
+      <span class="hidden sm:inline text-champagne">✦</span>
+      <span>Bias-Cut Como Silk</span>
+      <span class="hidden sm:inline text-champagne">✦</span>
+      <span>Zero-Gravity Drape Physics</span>
+      <span class="hidden sm:inline text-champagne">✦</span>
+      <span>Complimentary Courier Worldwide</span>
+    </div>
+  </div>
+
+  <!-- LIGHT EDITORIAL COLLECTION SECTION (High Contrast Editorial Shift) -->
+  <section id="collection" class="bg-alabaster text-obsidian py-24 md:py-32 px-6 md:px-12 transition-colors duration-700">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <p class="text-xs tracking-[0.25em] uppercase text-bronze font-medium mb-3">Curated Silhouettes</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-light tracking-[-0.02em] text-obsidian">
+            Fabric &amp; Drape <span class="italic">Collection</span>
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="filter-bar">
+          <button onclick="filterProducts('all')" data-cursor="FILTER" class="filter-btn active px-5 py-2.5 rounded-full text-xs tracking-[0.16em] uppercase bg-obsidian text-alabaster transition-all">All Pieces</button>
+          <button onclick="filterProducts('outerwear')" data-cursor="FILTER" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.16em] uppercase bg-stone/70 text-obsidian/70 hover:bg-stone transition-all">Outerwear</button>
+          <button onclick="filterProducts('silk')" data-cursor="FILTER" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.16em] uppercase bg-stone/70 text-obsidian/70 hover:bg-stone transition-all">Liquid Silk</button>
+          <button onclick="filterProducts('tailoring')" data-cursor="FILTER" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.16em] uppercase bg-stone/70 text-obsidian/70 hover:bg-stone transition-all">Tailoring</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+        <!-- Populated dynamically via JS with interactive specular lighting & quick selectors -->
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE REAL-TIME CLOTH & DRAPE PHYSICS ATELIER -->
+  <section id="atelier-studio" class="bg-obsidian text-alabaster py-24 md:py-32 px-6 md:px-12 border-t border-white/10 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <p class="text-xs tracking-[0.25em] uppercase text-champagne">Interactive Textile Simulation</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-light leading-tight">
+          Feel the Weight of <span class="italic text-champagne">28-Momme Silk</span>
+        </h2>
+        <p class="text-sm text-alabaster/70 font-light leading-relaxed">
+          Every Atelier Lumière garment is calibrated for fluid kinetic response. Adjust ambient wind velocity, fabric weave density, and studio key lighting below to observe real-time cloth wave physics and specular sheen.
+        </p>
+
+        <!-- Physics Controls -->
+        <div class="space-y-5 pt-4 border-t border-white/10">
+          <div>
+            <div class="flex justify-between text-xs tracking-[0.15em] uppercase mb-2">
+              <span class="text-alabaster/70">Atelier Breeze / Motion</span>
+              <span id="studio-wind-val" class="text-champagne">42%</span>
+            </div>
+            <input id="studio-wind" type="range" min="0" max="100" value="42" class="w-full accent-champagne bg-white/10 h-1.5 rounded-lg cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs tracking-[0.15em] uppercase mb-2">
+              <span class="text-alabaster/70">Key Light Angle</span>
+              <span id="studio-light-val" class="text-champagne">48°</span>
+            </div>
+            <input id="studio-light" type="range" min="0" max="100" value="48" class="w-full accent-champagne bg-white/10 h-1.5 rounded-lg cursor-pointer" />
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="setStudioFabric('#C8B28E', '#5C4932', 'Champagne Charmeuse')" data-cursor="WEAVE" class="px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase border border-champagne/50 bg-champagne/15 text-champagne hover:bg-champagne hover:text-obsidian transition-all">
+              Champagne Silk
+            </button>
+            <button onclick="setStudioFabric('#2B2D33', '#0D0E11', 'Obsidian Satin')" data-cursor="WEAVE" class="px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase border border-white/20 text-alabaster/80 hover:border-champagne transition-all">
+              Obsidian Satin
+            </button>
+            <button onclick="setStudioFabric('#8C3B32', '#3B120E', 'Bordeaux Velvet')" data-cursor="WEAVE" class="px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase border border-white/20 text-alabaster/80 hover:border-champagne transition-all">
+              Bordeaux Velvet
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Silk Drape Physics Canvas -->
+      <div class="lg:col-span-7">
+        <div class="relative rounded-[2rem] overflow-hidden border border-white/15 bg-charcoal shadow-2xl aspect-[16/11]">
+          <canvas id="atelier-drape-canvas" class="w-full h-full block"></canvas>
+          <div class="absolute bottom-5 left-6 right-6 flex items-center justify-between pointer-events-none">
+            <span id="studio-fabric-label" class="px-4 py-1.5 rounded-full bg-obsidian/70 backdrop-blur-md border border-white/10 text-[11px] tracking-[0.2em] uppercase text-champagne">
+              Champagne Charmeuse — 60 FPS Mesh
+            </span>
+            <span class="text-[11px] tracking-[0.16em] uppercase text-alabaster/60 hidden sm:inline">
+              Move cursor across fabric to disturb drape
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL LOOKBOOK BANNER -->
+  <section id="editorial" class="relative py-28 px-6 md:px-12 bg-charcoal border-t border-white/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 order-2 lg:order-1">
+        <div data-cursor="INSPECT" onclick="openInspector(2)" class="fabric-card relative rounded-[2rem] overflow-hidden aspect-[4/5] border border-white/10 cursor-pointer group">
+          <div class="fabric-sheen"></div>
+          <img
+            src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85"
+            onerror="this.src='https://placehold.co/800x1000/18181B/C8B28E?text=EDITORIAL+LOOK'"
+            alt="Evening Silk Gown Editorial"
+            class="fabric-img w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+            <div>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-champagne">Runway Archive</p>
+              <p class="font-serif text-2xl text-alabaster">Robe du Soir Éclipse</p>
+            </div>
+            <span class="px-4 py-2 rounded-full bg-alabaster text-obsidian text-[11px] tracking-[0.18em] uppercase font-medium">Inspect Piece</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 lg:pl-8">
+        <p class="text-xs tracking-[0.25em] uppercase text-champagne">The Savoir-Faire</p>
+        <h3 class="font-serif text-4xl sm:text-6xl font-light leading-[1.05]">
+          “Clothing should never constrain; it should <span class="italic text-champagne">breathe with light</span>.”
+        </h3>
+        <p class="text-sm sm:text-base text-alabaster/70 font-light leading-relaxed max-w-xl">
+          Each pattern is draped directly on wooden mannequins in our Rue Saint-Honoré atelier before a single shear touches the cloth. Micro-pleats and fluid gussets create natural kinetic ripples with every step.
+        </p>
+        <div class="pt-2">
+          <a href="#collection" data-cursor="EXPLORE" class="inline-flex items-center gap-3 text-xs tracking-[0.22em] uppercase text-champagne hover:text-alabaster transition-colors">
+            <span>Discover All 6 Atelier Pieces</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-obsidian border-t border-white/10 py-16 px-6 md:px-12 text-alabaster/60">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <p class="font-serif text-2xl tracking-[0.18em] text-alabaster mb-2">ATELIER LUMIÈRE</p>
+        <p class="text-xs tracking-[0.15em] uppercase">248 Rue Saint-Honoré, 75001 Paris</p>
+      </div>
+      <div class="flex flex-wrap gap-8 text-xs tracking-[0.18em] uppercase">
+        <a href="#collection" class="hover:text-champagne transition-colors">Collection</a>
+        <a href="#atelier-studio" class="hover:text-champagne transition-colors">Drape Lab</a>
+        <button onclick="toggleBag(true)" class="hover:text-champagne transition-colors uppercase">Shopping Bag</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 3D GARMENT INSPECTOR / QUICK-VIEW MODAL WITH LOUPE & DRAPE SIMULATOR -->
+  <!-- ===================================================================== -->
+  <div id="inspector-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 md:p-10">
+    <!-- Backdrop -->
+    <div onclick="closeInspector()" class="absolute inset-0 bg-obsidian/85 backdrop-blur-xl transition-opacity duration-500"></div>
+
+    <!-- Modal Card -->
+    <div class="relative z-10 w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-[2rem] bg-charcoal border border-white/15 shadow-[0_40px_120px_rgba(0,0,0,0.9)] grid grid-cols-1 lg:grid-cols-12">
+      <!-- Close Button -->
+      <button onclick="closeInspector()" data-cursor="CLOSE" aria-label="Close Inspector" class="absolute top-5 right-5 z-30 w-11 h-11 rounded-full bg-obsidian/70 border border-white/15 text-alabaster hover:border-champagne hover:text-champagne flex items-center justify-center transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Left Visual Viewport (Photo + Loupe OR Live Drape Physics Toggle) -->
+      <div class="lg:col-span-7 relative bg-obsidian min-h-[420px] sm:min-h-[540px] flex flex-col justify-between overflow-hidden">
+        <!-- Mode Switcher Pill -->
+        <div class="absolute top-5 left-5 z-20 flex items-center gap-1.5 p-1.5 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15">
+          <button id="mode-photo-btn" onclick="setInspectorMode('photo')" class="px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase bg-alabaster text-obsidian font-medium transition-all">
+            Macro &amp; Loupe
+          </button>
+          <button id="mode-drape-btn" onclick="setInspectorMode('drape')" class="px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-alabaster/75 hover:text-alabaster transition-all">
+            Live Drape Physics
+          </button>
+        </div>
+
+        <!-- Photo + Specular Lighting + Loupe View -->
+        <div id="inspector-photo-stage" class="relative w-full h-full flex-1 overflow-hidden cursor-crosshair select-none">
+          <img
+            id="inspector-img"
+            src=""
+            alt="Garment Macro Preview"
+            class="w-full h-full object-cover transition-transform duration-300 ease-out"
+          />
+          <!-- Dynamic Lighting Overlay -->
+          <div id="inspector-light-overlay" class="absolute inset-0 pointer-events-none mix-blend-soft-light"></div>
+
+          <!-- Magnifying Fabric Loupe -->
+          <div id="inspector-loupe" class="hidden absolute w-40 h-40 rounded-full border-2 border-champagne/80 bg-no-repeat z-20"></div>
+
+          <div class="absolute bottom-4 left-5 right-5 flex justify-between items-center pointer-events-none text-[11px] tracking-[0.16em] uppercase text-alabaster/80 bg-obsidian/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+            <span>Hover garment for 2.8x weave loupe</span>
+            <span id="inspector-weave-tag" class="text-champagne">28-Momme Silk</span>
+          </div>
+        </div>
+
+        <!-- Interactive Drape Physics Canvas View -->
+        <div id="inspector-drape-stage" class="hidden relative w-full h-full flex-1 flex-col">
+          <canvas id="modal-drape-canvas" class="w-full h-full flex-1 block"></canvas>
+          <div class="p-4 bg-obsidian/90 border-t border-white/10 flex flex-wrap items-center gap-6">
+            <div class="flex-1 min-w-[160px]">
+              <div class="flex justify-between text-[10px] tracking-[0.18em] uppercase text-alabaster/70 mb-1">
+                <span>Wind &amp; Movement</span>
+                <span id="modal-wind-label" class="text-champagne">50%</span>
+              </div>
+              <input id="modal-wind-slider" type="range" min="0" max="100" value="50" class="w-full accent-champagne h-1.5 bg-white/10 rounded-lg cursor-pointer" />
+            </div>
+            <div class="flex-1 min-w-[160px]">
+              <div class="flex justify-between text-[10px] tracking-[0.18em] uppercase text-alabaster/70 mb-1">
+                <span>Specular Lighting</span>
+                <span id="modal-light-label" class="text-champagne">60°</span>
+              </div>
+              <input id="modal-light-slider" type="range" min="0" max="100" value="60" class="w-full accent-champagne h-1.5 bg-white/10 rounded-lg cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Product Details & Add to Bag -->
+      <div class="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+        <div class="space-y-5">
+          <div>
+            <p id="inspector-category" class="text-xs tracking-[0.22em] uppercase text-champagne mb-2">Outerwear</p>
+            <h3 id="inspector-title" class="font-serif text-3xl sm:text-4xl font-light text-alabaster">Le Manteau Fluide</h3>
+            <p id="inspector-price" class="font-serif text-2xl text-alabaster/90 mt-1">€2,450</p>
+          </div>
+
+          <p id="inspector-desc" class="text-sm text-alabaster/70 font-light leading-relaxed">
+            Cut on a 45-degree bias from double-faced Como mulberry silk. Features hand-rolled lapels and fluid kinetic drape.
+          </p>
+
+          <!-- Color Swatches -->
+          <div>
+            <p class="text-[11px] tracking-[0.18em] uppercase text-alabaster/60 mb-2.5">
+              Shade: <span id="inspector-color-name" class="text-alabaster">Champagne Noir</span>
+            </p>
+            <div id="inspector-colors" class="flex items-center gap-3"></div>
+          </div>
+
+          <!-- Size Selector -->
+          <div>
+            <div class="flex justify-between text-[11px] tracking-[0.18em] uppercase text-alabaster/60 mb-2.5">
+              <span>Atelier Size</span>
+              <span class="text-champagne">True to Couture Fit</span>
+            </div>
+            <div id="inspector-sizes" class="grid grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <!-- Garment Composition Specs -->
+          <div class="pt-3 border-t border-white/10 space-y-1.5 text-xs text-alabaster/60">
+            <p><span class="text-alabaster/90">Composition:</span> <span id="inspector-composition">100% Mulberry Silk</span></p>
+            <p><span class="text-alabaster/90">Origin:</span> Handcrafted in Paris, France</p>
+          </div>
+        </div>
+
+        <!-- Add to Bag Action -->
+        <div class="pt-4">
+          <button id="inspector-add-btn" onclick="addFromInspector()" data-cursor="ADD" class="w-full py-4 px-6 rounded-full bg-alabaster text-obsidian hover:bg-champagne transition-all duration-300 text-xs tracking-[0.22em] uppercase font-semibold flex items-center justify-center gap-3 shadow-lg">
+            <span>Add to Shopping Bag</span>
+            <span>—</span>
+            <span id="inspector-btn-price">€2,450</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT LUXURY SHOPPING BAG DRAWER                                  -->
+  <!-- ===================================================================== -->
+  <div id="bag-overlay" onclick="toggleBag(false)" class="fixed inset-0 z-[110] bg-obsidian/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-500"></div>
+
+  <aside id="bag-drawer" aria-label="Shopping Bag" class="fixed top-0 right-0 bottom-0 z-[120] w-full max-w-md bg-charcoal border-l border-white/15 shadow-2xl flex flex-col justify-between p-6 sm:p-8">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between pb-6 border-b border-white/10">
+      <div>
+        <p class="text-[10px] tracking-[0.24em] uppercase text-champagne">Your Selection</p>
+        <h3 class="font-serif text-2xl font-light text-alabaster">Shopping Bag</h3>
+      </div>
+      <button onclick="toggleBag(false)" data-cursor="CLOSE" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-alabaster hover:border-champagne hover:text-champagne transition-colors">
+        ✕
+      </button>
+    </div>
+
+    <!-- Bag Items List -->
+    <div id="bag-items-container" class="flex-1 overflow-y-auto py-6 space-y-5">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Drawer Footer & Subtotal -->
+    <div class="pt-6 border-t border-white/10 space-y-5">
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between text-alabaster/60">
+          <span>White-Glove Courier</span>
+          <span class="text-champagne uppercase text-xs tracking-wider">Complimentary</span>
+        </div>
+        <div class="flex justify-between items-baseline pt-2">
+          <span class="text-xs tracking-[0.2em] uppercase text-alabaster/80">Estimated Total</span>
+          <span id="bag-subtotal" class="font-serif text-3xl text-alabaster">€0</span>
+        </div>
+      </div>
+
+      <button onclick="handleCheckout()" data-cursor="ORDER" class="w-full py-4 rounded-full bg-champagne text-obsidian hover:bg-alabaster transition-colors duration-300 text-xs tracking-[0.22em] uppercase font-semibold">
+        Proceed to Private Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] pointer-events-none opacity-0 translate-y-4 transition-all duration-500 ease-couture">
+    <div class="px-6 py-3.5 rounded-full bg-obsidian/95 border border-champagne/50 text-alabaster shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs tracking-[0.16em] uppercase">
+      <span class="w-2 h-2 rounded-full bg-champagne"></span>
+      <span id="toast-message">Added to your Atelier Bag</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CURATED HIGH-FASHION CATALOG DATA
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 0,
+        title: "Le Manteau Fluide",
+        category: "outerwear",
+        categoryLabel: "Outerwear",
+        price: 2450,
+        weave: "28-Momme Como Silk",
+        composition: "100% Double-Faced Mulberry Silk",
+        image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85",
+        desc: "Architectural trench cut on a 45-degree bias to generate liquid ripples with every stride. Finished with horn buttons and hand-rolled edges.",
+        colors: [
+          { name: "Champagne Noir", hex: "#C8B28E", clothPrimary: "#C8B28E", clothShadow: "#4A3B28" },
+          { name: "Obsidian Ink", hex: "#1C1D21", clothPrimary: "#2C2E35", clothShadow: "#0B0B0D" },
+          { name: "Alabaster Mist", hex: "#E5E0D8", clothPrimary: "#EAE5DD", clothShadow: "#8F887D" }
+        ],
+        sizes: ["34", "36", "38", "40"]
+      },
+      {
+        id: 1,
+        title: "Robe Drapée Lumière",
+        category: "silk",
+        categoryLabel: "Liquid Silk",
+        price: 1890,
+        weave: "Bias Charmeuse Silk",
+        composition: "100% Organic Italian Silk Satin",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+        desc: "An asymmetric column gown featuring sculpted cowl draping across the collarbone and a fluid waterfall hem that catches ambient light.",
+        colors: [
+          { name: "Warm Gold", hex: "#D4AF37", clothPrimary: "#D9B96A", clothShadow: "#5E4819" },
+          { name: "Espresso Silk", hex: "#3B2820", clothPrimary: "#543A2F", clothShadow: "#1C110C" }
+        ],
+        sizes: ["34", "36", "38", "40"]
+      },
+      {
+        id: 2,
+        title: "Robe du Soir Éclipse",
+        category: "silk",
+        categoryLabel: "Liquid Silk",
+        price: 3100,
+        weave: "32-Momme Heavy Satin",
+        composition: "94% Mulberry Silk, 6% Cashmere",
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+        desc: "Runway evening silhouette crafted with internal silk-organza boning and an expansive pleated train that floats effortlessly.",
+        colors: [
+          { name: "Midnight Velvet", hex: "#141519", clothPrimary: "#262830", clothShadow: "#09090B" },
+          { name: "Bordeaux Noir", hex: "#6B2727", clothPrimary: "#8A3636", clothShadow: "#2E0D0D" }
+        ],
+        sizes: ["34", "36", "38", "40"]
+      },
+      {
+        id: 3,
+        title: "Blazer Sculpté Laine",
+        category: "tailoring",
+        categoryLabel: "Tailoring",
+        price: 1750,
+        weave: "Super 180s Wool & Silk",
+        composition: "78% Virgin Merino Wool, 22% Silk",
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85",
+        desc: "Razor-sharp shoulder architecture balanced by a softly nipped waist and lustrous silk-satin peak lapels.",
+        colors: [
+          { name: "Sandstone", hex: "#C7B9A5", clothPrimary: "#D1C4B2", clothShadow: "#6E6354" },
+          { name: "Charcoal Slate", hex: "#2F3136", clothPrimary: "#43464D", clothShadow: "#141517" }
+        ],
+        sizes: ["34", "36", "38", "40"]
+      },
+      {
+        id: 4,
+        title: "Pantalon Palazzo Fluide",
+        category: "tailoring",
+        categoryLabel: "Tailoring",
+        price: 1120,
+        weave: "Crêpe de Chine",
+        composition: "100% Heavyweight Silk Crêpe",
+        image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85",
+        desc: "High-waisted wide-leg trousers engineered with deep double pleats for elongated vertical movement and zero-crease resilience.",
+        colors: [
+          { name: "Ivory Pearl", hex: "#EDE8DF", clothPrimary: "#F2EDE4", clothShadow: "#999184" },
+          { name: "Onyx", hex: "#18181B", clothPrimary: "#2A2A30", clothShadow: "#0A0A0C" }
+        ],
+        sizes: ["34", "36", "38", "40"]
+      },
+      {
+        id: 5,
+        title: "Cape Cachemire Architecte",
+        category: "outerwear",
+        categoryLabel: "Outerwear",
+        price: 2890,
+        weave: "Double-Face Cashmere",
+        composition: "90% Mongolian Cashmere, 10% Silk",
+        image: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=900&q=85",
+        desc: "Hand-stitched double-face cashmere wrap coat with dramatic sculptural sleeves that billow smoothly in motion.",
+        colors: [
+          { name: "Camel Doré", hex: "#B68F66", clothPrimary: "#C49E74", clothShadow: "#574028" },
+          { name: "Noir Absolu", hex: "#121214", clothPrimary: "#242429", clothShadow: "#08080A" }
+        ],
+        sizes: ["34", "36", "38", "40"]
+      }
+    ];
+
+    // Shopping Bag State (Pre-seeded with 2 luxury items for immediate interaction)
+    let shoppingBag = [
+      {
+        uid: "0-Champagne Noir-36",
+        productId: 0,
+        title: "Le Manteau Fluide",
+        price: 2450,
+        color: "Champagne Noir",
+        size: "36",
+        qty: 1,
+        image: PRODUCTS[0].image
+      },
+      {
+        uid: "1-Warm Gold-38",
+        productId: 1,
+        title: "Robe Drapée Lumière",
+        price: 1890,
+        color: "Warm Gold",
+        size: "38",
+        qty: 1,
+        image: PRODUCTS[1].image
+      }
+    ];
+
+    // Inspector State
+    let currentInspectorProduct = PRODUCTS[0];
+    let selectedColorIdx = 0;
+    let selectedSize = "36";
+    let inspectorMode = "photo";
+
+    // =========================================================================
+    // 2. RENDER PRODUCT CARDS WITH SPECULAR SHEEN & 3D TILT
+    // =========================================================================
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("product-grid");
+      const filtered = filter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map((product) => {
+        const swatchesHtml = product.colors.map((c, idx) => `
+          <span
+            title="${c.name}"
+            style="background-color: ${c.hex};"
+            class="w-3.5 h-3.5 rounded-full border border-obsidian/25 inline-block transition-transform duration-300 hover:scale-125"
+          ></span>
+        `).join("");
+
+        return `
+          <article
+            class="group flex flex-col"
+            data-category="${product.category}"
+          >
+            <!-- Interactive Specular Fabric Card -->
+            <div
+              onclick="openInspector(${product.id})"
+              data-cursor="INSPECT"
+              class="fabric-card relative aspect-[3/4] rounded-[1.75rem] overflow-hidden bg-stone/50 mb-5 cursor-pointer shadow-[0_20px_50px_-15px_rgba(11,11,12,0.14)]"
+            >
+              <!-- Cursor-Following Specular Lighting Sheen -->
+              <div class="fabric-sheen"></div>
+
+              <img
+                src="${product.image}"
+                onerror="this.src='https://placehold.co/700x933/E5E0D8/0B0B0C?text=${encodeURIComponent(product.title)}'"
+                alt="${product.title}"
+                loading="lazy"
+                class="fabric-img w-full h-full object-cover"
+              />
+
+              <!-- Subtle Bottom Vignette on Hover -->
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+              <!-- Top Weave Badge -->
+              <div class="absolute top-4 left-4 z-20">
+                <span class="px-3 py-1 rounded-full bg-alabaster/85 backdrop-blur-md text-[10px] tracking-[0.18em] uppercase text-obsidian font-medium">
+                  ${product.weave}
+                </span>
+              </div>
+
+              <!-- Quick-Add & Size Bar on Hover -->
+              <div class="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-couture">
+                <button
+                  onclick="event.stopPropagation(); quickAddProduct(${product.id})"
+                  data-cursor="ADD"
+                  class="flex-1 py-3 px-4 rounded-full bg-alabaster text-obsidian hover:bg-champagne transition-colors text-[11px] tracking-[0.18em] uppercase font-semibold shadow-lg"
+                >
+                  + Quick Add (${product.sizes[1]})
+                </button>
+                <button
+                  onclick="event.stopPropagation(); openInspector(${product.id})"
+                  data-cursor="DRAPE"
+                  aria-label="Inspect 3D Drape"
+                  class="w-11 h-11 rounded-full bg-obsidian/85 text-alabaster hover:bg-champagne hover:text-obsidian backdrop-blur-md flex items-center justify-center transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="flex items-start justify-between gap-4 px-1">
+              <div>
+                <p class="text-[10px] tracking-[0.2em] uppercase text-bronze mb-1">${product.categoryLabel}</p>
+                <h3 onclick="openInspector(${product.id})" class="font-serif text-2xl font-normal text-obsidian hover:text-bronze transition-colors cursor-pointer">
+                  ${product.title}
+                </h3>
+                <div class="flex items-center gap-2 mt-2">
+                  ${swatchesHtml}
+                  <span class="text-[11px] text-obsidian/50 ml-1">${product.colors.length} Shades</span>
+                </div>
+              </div>
+              <p class="font-serif text-xl text-obsidian font-medium">€${product.price.toLocaleString()}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      attachCardPhysics();
+    }
+
+    function filterProducts(category) {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("bg-obsidian", "text-alabaster");
+        btn.classList.add("bg-stone/70", "text-obsidian/70");
+      });
+      event.target.classList.remove("bg-stone/70", "text-obsidian/70");
+      event.target.classList.add("bg-obsidian", "text-alabaster");
+      renderProducts(category);
+    }
+
+    // =========================================================================
+    // 3. SPECULAR LIGHTING & 3D TILT PHYSICS ON CARDS
+    // =========================================================================
+    function attachCardPhysics() {
+      const cards = document.querySelectorAll(".fabric-card");
+      cards.forEach(card => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const pctX = (x / rect.width) * 100;
+          const pctY = (y / rect.height) * 100;
+
+          // Update specular spotlight position
+          card.style.setProperty("--spot-x", `${pctX}%`);
+          card.style.setProperty("--spot-y", `${pctY}%`);
+
+          // Subtle 3D tilt perspective
+          const rotateY = ((x / rect.width) - 0.5) * 9;
+          const rotateX = ((y / rect.height) - 0.5) * -9;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. CUSTOM MAGNETIC CURSOR FOLLOWER
+    // =========================================================================
+    const cursorEl = document.getElementById("custom-cursor");
+    const cursorLabel = document.getElementById("cursor-label");
+    let cursorX = -100, cursorY = -100;
+    let targetX = -100, targetY = -100;
+
+    document.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+
+      // Check if hovering over interactive cursor-tagged element
+      const interactive = e.target.closest("[data-cursor]");
+      if (interactive) {
+        const label = interactive.getAttribute("data-cursor");
+        cursorLabel.textContent = label;
+        cursorLabel.style.opacity = "1";
+        cursorEl.style.width = "76px";
+        cursorEl.style.height = "76px";
+        cursorEl.style.backgroundColor = "rgba(200, 178, 142, 0.22)";
+        cursorEl.style.borderColor = "rgba(200, 178, 142, 0.85)";
+      } else {
+        cursorLabel.style.opacity = "0";
+        cursorEl.style.width = "18px";
+        cursorEl.style.height = "18px";
+        cursorEl.style.backgroundColor = "rgba(245, 243, 239, 0.06)";
+        cursorEl.style.borderColor = "rgba(245, 243, 239, 0.45)";
+      }
+    });
+
+    // Magnetic Pull Effect on Buttons
+    document.addEventListener("mousemove", (e) => {
+      document.querySelectorAll(".magnetic-wrap").forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const distX = e.clientX - centerX;
+        const distY = e.clientY - centerY;
+        const distance = Math.hypot(distX, distY);
+
+        if (distance < 95) {
+          el.style.transform = `translate3d(${distX * 0.22}px, ${distY * 0.22}px, 0)`;
+        } else {
+          el.style.transform = "translate3d(0, 0, 0)";
+        }
+      });
+    });
+
+    // =========================================================================
+    // 5. GARMENT INSPECTOR MODAL (LOUPE + LIGHTING + DRAPE SIMULATOR)
+    // =========================================================================
+    function openInspector(productId) {
+      const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+      currentInspectorProduct = product;
+      selectedColorIdx = 0;
+      selectedSize = product.sizes[1] || "36";
+
+      document.getElementById("inspector-category").textContent = product.categoryLabel;
+      document.getElementById("inspector-title").textContent = product.title;
+      document.getElementById("inspector-price").textContent = `€${product.price.toLocaleString()}`;
+      document.getElementById("inspector-btn-price").textContent = `€${product.price.toLocaleString()}`;
+      document.getElementById("inspector-desc").textContent = product.desc;
+      document.getElementById("inspector-composition").textContent = product.composition;
+      document.getElementById("inspector-weave-tag").textContent = product.weave;
+
+      const imgEl = document.getElementById("inspector-img");
+      imgEl.src = product.image;
+
+      renderInspectorOptions();
+      setInspectorMode("photo");
+
+      const modal = document.getElementById("inspector-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      // Sync modal drape cloth colors
+      modalDrapeSim.setPalette(product.colors[0].clothPrimary, product.colors[0].clothShadow);
+    }
+
+    function closeInspector() {
+      const modal = document.getElementById("inspector-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function renderInspectorOptions() {
+      const product = currentInspectorProduct;
+      const colorContainer = document.getElementById("inspector-colors");
+      document.getElementById("inspector-color-name").textContent = product.colors[selectedColorIdx].name;
+
+      colorContainer.innerHTML = product.colors.map((c, idx) => `
+        <button
+          onclick="selectInspectorColor(${idx})"
+          class="w-9 h-9 rounded-full p-0.5 border ${idx === selectedColorIdx ? 'border-champagne scale-110' : 'border-white/20'} transition-all"
+          title="${c.name}"
+        >
+          <span class="block w-full h-full rounded-full" style="background-color: ${c.hex};"></span>
+        </button>
+      `).join("");
+
+      const sizeContainer = document.getElementById("inspector-sizes");
+      sizeContainer.innerHTML = product.sizes.map(sz => `
+        <button
+          onclick="selectInspectorSize('${sz}')"
+          class="py-2.5 rounded-xl text-xs tracking-[0.16em] uppercase border transition-all ${
+            sz === selectedSize
+              ? 'border-champagne bg-champagne text-obsidian font-semibold'
+              : 'border-white/15 text-alabaster/80 hover:border-white/40'
+          }"
+        >
+          FR ${sz}
+        </button>
+      `).join("");
+    }
+
+    function selectInspectorColor(idx) {
+      selectedColorIdx = idx;
+      const colorObj = currentInspectorProduct.colors[idx];
+      modalDrapeSim.setPalette(colorObj.clothPrimary, colorObj.clothShadow);
+      renderInspectorOptions();
+    }
+
+    function selectInspectorSize(sz) {
+      selectedSize = sz;
+      renderInspectorOptions();
+    }
+
+    function setInspectorMode(mode) {
+      inspectorMode = mode;
+      const photoStage = document.getElementById("inspector-photo-stage");
+      const drapeStage = document.getElementById("inspector-drape-stage");
+      const photoBtn = document.getElementById("mode-photo-btn");
+      const drapeBtn = document.getElementById("mode-drape-btn");
+
+      if (mode === "photo") {
+        photoStage.classList.remove("hidden");
+        drapeStage.classList.add("hidden");
+        drapeStage.classList.remove("flex");
+        photoBtn.classList.add("bg-alabaster", "text-obsidian", "font-medium");
+        photoBtn.classList.remove("text-alabaster/75");
+        drapeBtn.classList.remove("bg-alabaster", "text-obsidian", "font-medium");
+        drapeBtn.classList.add("text-alabaster/75");
+      } else {
+        photoStage.classList.add("hidden");
+        drapeStage.classList.remove("hidden");
+        drapeStage.classList.add("flex");
+        drapeBtn.classList.add("bg-alabaster", "text-obsidian", "font-medium");
+        drapeBtn.classList.remove("text-alabaster/75");
+        photoBtn.classList.remove("bg-alabaster", "text-obsidian", "font-medium");
+        photoBtn.classList.add("text-alabaster/75");
+        modalDrapeSim.resize();
+      }
+    }
+
+    // Macro Loupe & Specular Light Rotation on Inspector Photo
+    const photoStage = document.getElementById("inspector-photo-stage");
+    const loupe = document.getElementById("inspector-loupe");
+    const inspectorImg = document.getElementById("inspector-img");
+    const lightOverlay = document.getElementById("inspector-light-overlay");
+
+    photoStage.addEventListener("mousemove", (e) => {
+      const rect = photoStage.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const pctX = (x / rect.width) * 100;
+      const pctY = (y / rect.height) * 100;
+
+      // Specular light shift
+      lightOverlay.style.background = `radial-gradient(circle 340px at ${pctX}% ${pctY}%, rgba(255, 245, 225, 0.38), rgba(0, 0, 0, 0.35) 75%)`;
+
+      // Loupe zoom
+      loupe.classList.remove("hidden");
+      loupe.style.left = `${x - 80}px`;
+      loupe.style.top = `${y - 80}px`;
+      loupe.style.backgroundImage = `url('${inspectorImg.src}')`;
+      loupe.style.backgroundSize = `${rect.width * 2.6}px ${rect.height * 2.6}px`;
+      loupe.style.backgroundPosition = `-${x * 2.6 - 80}px -${y * 2.6 - 80}px`;
+    });
+
+    photoStage.addEventListener("mouseleave", () => {
+      loupe.classList.add("hidden");
+      lightOverlay.style.background = "none";
+    });
+
+    // =========================================================================
+    // 6. REAL-TIME SILK DRAPE WAVE & SPECULAR PHYSICS ENGINE (CANVAS)
+    // =========================================================================
+    class SilkDrapeSimulator {
+      constructor(canvasId, initialPrimary = "#C8B28E", initialShadow = "#4A3B28") {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas ? this.canvas.getContext("2d") : null;
+        this.primary = initialPrimary;
+        this.shadow = initialShadow;
+        this.wind = 0.42;
+        this.lightAngle = 0.48;
+        this.pointerX = -1;
+        this.pointerY = -1;
+        this.time = 0;
+
+        if (this.canvas) {
+          this.resize();
+          window.addEventListener("resize", () => this.resize());
+          this.canvas.addEventListener("mousemove", (e) => {
+            const rect = this.canvas.getBoundingClientRect();
+            this.pointerX = (e.clientX - rect.left) / rect.width;
+            this.pointerY = (e.clientY - rect.top) / rect.height;
+          });
+          this.canvas.addEventListener("mouseleave", () => {
+            this.pointerX = -1;
+            this.pointerY = -1;
+          });
+        }
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        const rect = this.canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.canvas.width = rect.width * dpr;
+        this.canvas.height = rect.height * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.width = rect.width;
+        this.height = rect.height;
+      }
+
+      setPalette(primary, shadow) {
+        this.primary = primary;
+        this.shadow = shadow;
+      }
+
+      render(dt) {
+        if (!this.ctx || !this.width || !this.height) return;
+        this.time += dt * (0.6 + this.wind * 2.4);
+
+        const ctx = this.ctx;
+        const w = this.width;
+        const h = this.height;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Deep atelier backdrop gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+        bgGrad.addColorStop(0, "#121215");
+        bgGrad.addColorStop(1, "#09090B");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Render 26 vertical silk folds with harmonic wave physics & specular sheen
+        const folds = 26;
+        const foldWidth = w / folds;
+
+        for (let i = 0; i <= folds; i++) {
+          const normX = i / folds;
+          const xBase = i * foldWidth;
+
+          ctx.beginPath();
+          for (let y = 0; y <= h; y += 14) {
+            const normY = y / h;
+            // Pin top hem slightly like a hanging garment on a couture form
+            const pinFactor = Math.pow(normY, 0.85);
+
+            // Multi-harmonic silk ripple equation
+            const wave1 = Math.sin(normX * 11 + this.time + normY * 3.2) * (18 * this.wind + 4);
+            const wave2 = Math.cos(normX * 21 - this.time * 1.3 + normY * 5.0) * (7 * this.wind + 1.5);
+
+            // Interactive cursor disturbance
+            let pointerPush = 0;
+            if (this.pointerX >= 0) {
+              const dx = normX - this.pointerX;
+              const dy = normY - this.pointerY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 0.28) {
+                pointerPush = Math.sin((1 - dist / 0.28) * Math.PI) * (dx > 0 ? 28 : -28);
+              }
+            }
+
+            const x = xBase + (wave1 + wave2 + pointerPush) * pinFactor;
+            if (y === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+
+          // Compute fold normal shading based on wave slope & studio key light
+          const crest = Math.sin(normX * 11 + this.time + this.lightAngle * Math.PI * 2);
+          const sheenIntensity = Math.max(0, crest);
+
+          ctx.lineWidth = foldWidth * 1.45;
+          ctx.strokeStyle = sheenIntensity > 0.45 ? this.primary : this.shadow;
+          ctx.globalAlpha = 0.22 + sheenIntensity * 0.52;
+          ctx.stroke();
+
+          // Specular silk highlight ridge
+          if (sheenIntensity > 0.72) {
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = "rgba(255, 250, 240, 0.42)";
+            ctx.globalAlpha = (sheenIntensity - 0.72) * 2.5;
+            ctx.stroke();
+          }
+        }
+
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    const studioDrapeSim = new SilkDrapeSimulator("atelier-drape-canvas", "#C8B28E", "#5C4932");
+    const modalDrapeSim = new SilkDrapeSimulator("modal-drape-canvas", "#C8B28E", "#4A3B28");
+
+    // Bind Studio Sliders
+    document.getElementById("studio-wind").addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      studioDrapeSim.wind = val / 100;
+      document.getElementById("studio-wind-val").textContent = `${val}%`;
+    });
+
+    document.getElementById("studio-light").addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      studioDrapeSim.lightAngle = val / 100;
+      document.getElementById("studio-light-val").textContent = `${Math.round(val * 0.9)}°`;
+    });
+
+    function setStudioFabric(primary, shadow, label) {
+      studioDrapeSim.setPalette(primary, shadow);
+      document.getElementById("studio-fabric-label").textContent = `${label} — 60 FPS Mesh`;
+    }
+
+    // Bind Modal Sliders
+    document.getElementById("modal-wind-slider").addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      modalDrapeSim.wind = val / 100;
+      document.getElementById("modal-wind-label").textContent = `${val}%`;
+    });
+
+    document.getElementById("modal-light-slider").addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      modalDrapeSim.lightAngle = val / 100;
+      document.getElementById("modal-light-label").textContent = `${Math.round(val * 0.9)}°`;
+    });
+
+    // =========================================================================
+    // 7. SHOPPING BAG DRAWER & CART LOGIC
+    // =========================================================================
+    function toggleBag(open) {
+      const drawer = document.getElementById("bag-drawer");
+      const overlay = document.getElementById("bag-overlay");
+
+      if (open) {
+        renderBag();
+        overlay.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          overlay.classList.remove("opacity-0");
+          drawer.classList.add("open");
+        });
+        document.body.style.overflow = "hidden";
+      } else {
+        drawer.classList.remove("open");
+        overlay.classList.add("opacity-0");
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+        }, 480);
+        document.body.style.overflow = "";
+      }
+    }
+
+    function addToBag(product, colorName, size) {
+      const uid = `${product.id}-${colorName}-${size}`;
+      const existing = shoppingBag.find(item => item.uid === uid);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        shoppingBag.push({
+          uid,
+          productId: product.id,
+          title: product.title,
+          price: product.price,
+          color: colorName,
+          size,
+          qty: 1,
+          image: product.image
+        });
+      }
+
+      updateBagBadge();
+      showToast(`${product.title} (FR ${size}) added to bag`);
+    }
+
+    function quickAddProduct(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      addToBag(product, product.colors[0].name, product.sizes[1] || "36");
+    }
+
+    function addFromInspector() {
+      const colorName = currentInspectorProduct.colors[selectedColorIdx].name;
+      addToBag(currentInspectorProduct, colorName, selectedSize);
+      closeInspector();
+      setTimeout(() => toggleBag(true), 250);
+    }
+
+    function updateBagQty(uid, delta) {
+      const idx = shoppingBag.findIndex(item => item.uid === uid);
+      if (idx === -1) return;
+      shoppingBag[idx].qty += delta;
+      if (shoppingBag[idx].qty <= 0) {
+        shoppingBag.splice(idx, 1);
+      }
+      updateBagBadge();
+      renderBag();
+    }
+
+    function updateBagBadge() {
+      const totalItems = shoppingBag.reduce((acc, item) => acc + item.qty, 0);
+      const badge = document.getElementById("bag-count");
+      badge.textContent = totalItems;
+      badge.classList.add("scale-125");
+      setTimeout(() => badge.classList.remove("scale-125"), 250);
+    }
+
+    function renderBag() {
+      const container = document.getElementById("bag-items-container");
+      const subtotalEl = document.getElementById("bag-subtotal");
+
+      if (shoppingBag.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16 space-y-4">
+            <p class="font-serif text-2xl text-alabaster/60">Your Atelier bag is empty.</p>
+            <button onclick="toggleBag(false)" class="px-6 py-2.5 rounded-full border border-champagne/40 text-xs tracking-[0.18em] uppercase text-champagne hover:bg-champagne hover:text-obsidian transition-colors">
+              Explore Silhouettes
+            </button>
+          </div>
+        `;
+        subtotalEl.textContent = "€0";
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = shoppingBag.map(item => {
+        subtotal += item.price * item.qty;
+        return `
+          <div class="flex gap-4 p-3.5 rounded-2xl bg-obsidian/60 border border-white/10">
+            <img src="${item.image}" alt="${item.title}" class="w-20 h-28 object-cover rounded-xl flex-shrink-0" />
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-serif text-lg text-alabaster leading-tight">${item.title}</h4>
+                  <span class="font-serif text-base text-champagne">€${(item.price * item.qty).toLocaleString()}</span>
+                </div>
+                <p class="text-[11px] tracking-[0.14em] uppercase text-alabaster/55 mt-1">
+                  ${item.color} &nbsp;•&nbsp; FR ${item.size}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-2">
+                <div class="inline-flex items-center rounded-full border border-white/15 bg-charcoal">
+                  <button onclick="updateBagQty('${item.uid}', -1)" class="w-7 h-7 flex items-center justify-center text-xs text-alabaster/80 hover:text-champagne">−</button>
+                  <span class="px-2.5 text-xs font-medium">${item.qty}</span>
+                  <button onclick="updateBagQty('${item.uid}', 1)" class="w-7 h-7 flex items-center justify-center text-xs text-alabaster/80 hover:text-champagne">+</button>
+                </div>
+                <button onclick="updateBagQty('${item.uid}', -${item.qty})" class="text-[10px] tracking-[0.16em] uppercase text-alabaster/45 hover:text-champagne transition-colors">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      subtotalEl.textContent = `€${subtotal.toLocaleString()}`;
+    }
+
+    function handleCheckout() {
+      if (shoppingBag.length === 0) return;
+      toggleBag(false);
+      showToast("Private Concierge Order Reserved — Paris Atelier");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 8. 60FPS MASTER ANIMATION LOOP & PARALLAX SCROLLING
+    // =========================================================================
+    let lastTime = performance.now();
+    const headerEl = document.getElementById("main-header");
+    const heroImg = document.getElementById("hero-parallax-img");
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      // Frosted header backdrop on scroll
+      if (scrollY > 40) {
+        headerEl.classList.add("bg-obsidian/80", "backdrop-blur-xl", "border-white/10", "py-4");
+        headerEl.classList.remove("py-6", "border-white/0");
+      } else {
+        headerEl.classList.remove("bg-obsidian/80", "backdrop-blur-xl", "border-white/10", "py-4");
+        headerEl.classList.add("py-6", "border-white/0");
+      }
+
+      // Subtle Hero Parallax
+      if (heroImg && scrollY < 900) {
+        heroImg.style.transform = `scale(1.06) translate3d(0, ${scrollY * 0.08}px, 0)`;
+      }
+    }, { passive: true });
+
+    function animate(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      // Smooth spring lerp for custom magnetic cursor
+      cursorX += (targetX - cursorX) * 0.2;
+      cursorY += (targetY - cursorY) * 0.2;
+      const w = cursorEl.offsetWidth || 18;
+      const h = cursorEl.offsetHeight || 18;
+      cursorEl.style.transform = `translate3d(${cursorX - w / 2}px, ${cursorY - h / 2}px, 0)`;
+
+      // Step real-time silk physics canvases
+      studioDrapeSim.render(dt);
+      if (inspectorMode === "drape") {
+        modalDrapeSim.render(dt);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderProducts("all");
+      updateBagBadge();
+      attachCardPhysics();
+
+      // Trigger staggered hero entrance reveals
+      requestAnimationFrame(() => {
+        document.querySelector(".hero-stagger").classList.add("is-visible");
+      });
+
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
